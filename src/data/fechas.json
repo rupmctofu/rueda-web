@@ -1,25 +1,10 @@
 {
   "directions": {
-    "sur": "4 al 8 de diciembre 2026",
-    "oeste": "4 al 8 de diciembre 2026",
+    "sur": "Del 25 al 28 de marzo 2027",
+    "oeste": "Fechas por confirmar",
     "norte": "8 al 11 de abril 2027",
     "este": "23 al 27 de junio 2027"
   },
-  "temazcalEvents": [
-    {
-      "id": "temazcal-9f2c1a",
-      "startDate": "2026-10-24",
-      "endDate": "2026-10-25",
-      "title": "TEMAZCAL MIXTO",
-      "description": ""
-    },
-    {
-      "id": "temazcal-4d7e0b",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "title": "Temazcal de solsticio invierno",
-      "description": ""
-    }
-  ],
-  "maestria": "Fechas por confirmar"
+  "temazcalEvents": [],
+  "maestria": "Del 8 al 10 de octubre 2027"
 }
