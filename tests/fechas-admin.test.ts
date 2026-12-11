@@ -37,7 +37,6 @@ const validPayload = () => ({
   ],
   maestria: "Fechas por confirmar",
   vision: "Del 27 de Marzo al 2 de Abril",
-  visionDatetime: "Del sábado 23 a las 17:00 al jueves 28 de Marzo a las 18:00h",
 });
 
 const errorOf = (input: unknown): string => {
@@ -72,15 +71,13 @@ describe("parseFechasPayload", () => {
     assert.equal(result.ok && result.value.maestria, "");
   });
 
-  it("permite dejar la visión sin fechas", () => {
+  it("permite dejar la visión sin fecha", () => {
     const payload = validPayload();
     payload.vision = "";
-    payload.visionDatetime = "";
 
     const result = parseFechasPayload(payload);
     assert.equal(result.ok, true);
     assert.equal(result.ok && result.value.vision, "");
-    assert.equal(result.ok && result.value.visionDatetime, "");
   });
 
   it("rechaza una visión que no es texto", () => {
@@ -96,21 +93,14 @@ describe("parseFechasPayload", () => {
       errorOf(larga),
       `La fecha de la visión: no puede superar los ${MAX_TEXT_LENGTH} caracteres.`,
     );
-
-    const largaBuscadores = validPayload();
-    largaBuscadores.visionDatetime = "x".repeat(MAX_TEXT_LENGTH + 1);
-    assert.equal(
-      errorOf(largaBuscadores),
-      `La fecha de la visión para buscadores: no puede superar los ${MAX_TEXT_LENGTH} caracteres.`,
-    );
   });
 
   it("rechaza los caracteres < y > en la visión", () => {
     const html = validPayload();
-    html.visionDatetime = "<time>27 de marzo</time>";
+    html.vision = "<time>27 de marzo</time>";
     assert.equal(
       errorOf(html),
-      "La fecha de la visión para buscadores: no admite saltos de línea ni los caracteres < o >.",
+      "La fecha de la visión: no admite saltos de línea ni los caracteres < o >.",
     );
   });
 
@@ -283,16 +273,11 @@ describe("mergeFechas", () => {
     assert.equal(merged.directions.norte, "1 al 5 de mayo 2027");
     assert.deepEqual(merged.temazcalEvents[0], payload.temazcalEvents[0]);
     assert.equal(merged.vision, "Del 27 de Marzo al 2 de Abril");
-    assert.equal(
-      merged.visionDatetime,
-      "Del sábado 23 a las 17:00 al jueves 28 de Marzo a las 18:00h",
-    );
     assert.deepEqual(Object.keys(merged), [
       "directions",
       "temazcalEvents",
       "maestria",
       "vision",
-      "visionDatetime",
     ]);
     assert.deepEqual(Object.keys(merged.temazcalEvents[0]), [
       "id",
@@ -338,7 +323,6 @@ describe("toPayload y serializeFechas", () => {
       temazcalEvents: [],
       maestria: "",
       vision: "",
-      visionDatetime: "",
     });
 
     const halfEvent = toPayload({

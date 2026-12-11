@@ -100,17 +100,14 @@ actualiza la variable.
 
 ## Búsqueda de visión
 
-La sección de la visión (`SectionVision.astro`) tiene dos campos de texto
-libre, opcionales y de 80 caracteres como máximo:
+La sección de la visión (`SectionVision.astro`) tiene un solo campo de texto
+libre, opcional y de 80 caracteres como máximo: **`vision`**, el rótulo que se
+lee bajo el título, por ejemplo `Del 27 de Marzo al 2 de Abril`.
 
-- **`vision`** es el rótulo que se lee bajo el título: `Del 27 de Marzo al 2 de
-  Abril`.
-- **`visionDatetime`** es el mismo dato para el atributo `datetime` del
-  `<time>`, el que leen los buscadores y los calendarios. Si queda vacío, el
-  atributo no se publica y el `<time>` muestra solo el texto visible.
-
-Los dos son texto libre a propósito: la clienta escribe el rótulo tal y como
-quiere leerlo en la web, sin que el servidor lo reformatee.
+El `<time>` no lleva atributo `datetime`: el rótulo es prosa que escribe la
+clienta y un `datetime` tiene que ser una fecha o duración válidas, así que
+cualquier texto que se pusiera ahí sería ignorado por navegadores y
+buscadores.
 
 ## Por qué las fechas están en un JSON
 

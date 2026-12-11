@@ -12,7 +12,7 @@ export const MAX_DESCRIPTION_LENGTH = 300;
 export const MAX_EVENTS = 10;
 
 const DIRECTION_KEYS: Array<DirectionKey> = ["sur", "oeste", "norte", "este"];
-const PAYLOAD_KEYS = ["directions", "temazcalEvents", "maestria", "vision", "visionDatetime"];
+const PAYLOAD_KEYS = ["directions", "temazcalEvents", "maestria", "vision"];
 const EVENT_KEYS = ["id", "startDate", "endDate", "title", "description"];
 
 /** Identificador estable de un temazcal: minúsculas, números y guiones. */
@@ -24,7 +24,6 @@ export type FechasPayload = {
   temazcalEvents: Array<TemazcalEvent>;
   maestria: string;
   vision: string;
-  visionDatetime: string;
 };
 
 export type ParseResult =
@@ -210,13 +209,6 @@ export function parseFechasPayload(input: unknown): ParseResult {
   });
   if (!vision.ok) return vision;
 
-  const visionDatetime = parseText(input.visionDatetime, {
-    label: "La fecha de la visión para buscadores",
-    maxLength: MAX_TEXT_LENGTH,
-    required: false,
-  });
-  if (!visionDatetime.ok) return visionDatetime;
-
   return {
     ok: true,
     value: {
@@ -224,7 +216,6 @@ export function parseFechasPayload(input: unknown): ParseResult {
       temazcalEvents,
       maestria: maestria.value,
       vision: vision.value,
-      visionDatetime: visionDatetime.value,
     },
   };
 }
@@ -246,7 +237,6 @@ export function mergeFechas(payload: FechasPayload): Fechas {
     temazcalEvents,
     maestria: payload.maestria,
     vision: payload.vision,
-    visionDatetime: payload.visionDatetime,
   };
 }
 
@@ -278,7 +268,6 @@ export function toPayload(current: unknown): FechasPayload {
     })),
     maestria: typeof stored.maestria === "string" ? stored.maestria : "",
     vision: typeof stored.vision === "string" ? stored.vision : "",
-    visionDatetime: typeof stored.visionDatetime === "string" ? stored.visionDatetime : "",
   };
 }
 

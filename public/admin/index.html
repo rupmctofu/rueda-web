@@ -256,9 +256,7 @@
           <fieldset>
             <legend>Búsqueda de visión</legend>
             <p class="nota">
-              La fecha que se lee bajo el título de la visión. La segunda línea
-              es el mismo dato escrito para buscadores y calendarios: si la
-              dejas vacía, la web no la publica.
+              La fecha que se lee bajo el título de la visión.
             </p>
             <div id="campos-vision"></div>
           </fieldset>
@@ -497,12 +495,6 @@
             "Es el texto que se lee en la web.",
             fechas.vision,
           ),
-          ...crearCampo(
-            "visionDatetime",
-            "Mismas fechas para buscadores",
-            "Para buscadores y calendarios. Opcional.",
-            fechas.visionDatetime,
-          ),
         );
       }
 
@@ -528,7 +520,6 @@
           temazcalEvents: leerTemazcal(),
           maestria: valor("maestria"),
           vision: valor("vision"),
-          visionDatetime: valor("visionDatetime"),
         };
       }
 
