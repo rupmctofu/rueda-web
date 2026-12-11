@@ -56,10 +56,10 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ## Panel de fechas (/admin)
 
 La web incluye un panel con contraseña para actualizar las fechas de las
-direcciones, del temazcal y de la maestría, y para añadir, editar o quitar
-temazcales (título, descripción y fechas). Las fechas se guardan en
-`src/data/fechas.json` y el panel hace un commit en el repositorio, de modo que
-Netlify redespliega solo.
+direcciones, del temazcal, de la maestría y de la búsqueda de visión, y para
+añadir, editar o quitar temazcales (título, descripción y fechas). Las fechas
+se guardan en `src/data/fechas.json` y el panel hace un commit en el
+repositorio, de modo que Netlify redespliega solo.
 
 Los temazcales terminados desaparecen del HTML publicado: el filtro se aplica
 al construir y una función programada reconstruye el sitio cada día para que

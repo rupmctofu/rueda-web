@@ -10,6 +10,10 @@ export type Fechas = {
   directions: Record<DirectionKey, string>;
   temazcalEvents: Array<TemazcalEvent>;
   maestria: string;
+  /** Rótulo visible de la fecha de la búsqueda de visión. */
+  vision: string;
+  /** El mismo dato para el atributo `datetime` del `<time>` de la visión. */
+  visionDatetime: string;
 };
 
 export type Direction = {

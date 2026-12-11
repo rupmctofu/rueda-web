@@ -1,8 +1,9 @@
 # Panel de fechas (`/admin`)
 
 Página protegida por contraseña para que la clienta cambie las fechas de las
-direcciones, del temazcal y de la maestría sin tocar el repositorio, y para que
-gestione la lista de temazcales (título, descripción y fechas).
+direcciones, del temazcal, de la maestría y de la visión sin tocar el
+repositorio, y para que gestione la lista de temazcales (título, descripción y
+fechas).
 
 ## Cómo funciona
 
@@ -96,6 +97,20 @@ La URL del build hook es un secreto: cualquiera que la tenga puede lanzar
 builds. Vive en `BUILD_HOOK_URL` (variable secreta) y no se escribe en el
 repositorio. Si se filtra, se borra el hook en Netlify, se crea otro y se
 actualiza la variable.
+
+## Búsqueda de visión
+
+La sección de la visión (`SectionVision.astro`) tiene dos campos de texto
+libre, opcionales y de 80 caracteres como máximo:
+
+- **`vision`** es el rótulo que se lee bajo el título: `Del 27 de Marzo al 2 de
+  Abril`.
+- **`visionDatetime`** es el mismo dato para el atributo `datetime` del
+  `<time>`, el que leen los buscadores y los calendarios. Si queda vacío, el
+  atributo no se publica y el `<time>` muestra solo el texto visible.
+
+Los dos son texto libre a propósito: la clienta escribe el rótulo tal y como
+quiere leerlo en la web, sin que el servidor lo reformatee.
 
 ## Por qué las fechas están en un JSON
 
