@@ -5,7 +5,22 @@
     "norte": "8 al 11 de abril 2027",
     "este": "23 al 27 de junio 2027"
   },
-  "temazcalEvents": [],
+  "temazcalEvents": [
+    {
+      "id": "temazcal-38b574ee",
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "title": "Temazcal",
+      "description": ""
+    },
+    {
+      "id": "temazcal-a3b24f7b",
+      "startDate": "2027-03-14",
+      "endDate": "2027-03-14",
+      "title": "Temazcal",
+      "description": ""
+    }
+  ],
   "maestria": "Del 9 al 12 de octubre 2027",
-  "vision": "Del 27 de Marzo al 2 de Abril"
+  "vision": "Fechas por confirmar"
 }
